@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Medios | Web Native</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Conversor Inteligente</h1>
+      <p>Procesamiento nativo y privado sin servidores</p>
+    </header>
+    
+    <main>
+      <!-- ZONA DE CARGA -->
+      <div id="drop-zone" class="drop-zone-container">
+        <div class="pre-filters">
+          <label for="upload-filter">Filtro de Admisión:</label>
+          <select id="upload-filter" class="styled-select">
+            <option value="all">Inteligente (Imagen y Video)</option>
+            <option value="images">Solo Imágenes</option>
+            <option value="videos">Solo Videos</option>
+          </select>
+        </div>
+
+        <div class="drop-zone" id="drop-box">
+          <div class="drop-content">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <h3>Haz clic o Arrastra tus archivos aquí</h3>
+            <p>Soporte global: HEIC, MKV, MP4, JPG, y más.</p>
+            <input type="file" id="file-input" multiple hidden>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL DE BATCH -->
+      <div id="batch-panel" class="settings-panel hidden">
+        
+        <div class="global-settings">
+          <div class="gs-header">
+            <h3>Reglas Globales por Defecto</h3>
+            <p class="helper-text">Plantilla para todo archivo nuevo (ajustable individualmente abajo).</p>
+          </div>
+          <div class="row">
+            <div class="control-group">
+              <label>Imágenes a:</label>
+              <select id="global-img-format" class="styled-select">
+                <option value="webp">WebP</option>
+                <option value="jpeg">JPEG</option>
+                <option value="png">PNG</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Videos a:</label>
+              <select id="global-vid-format" class="styled-select">
+                <option value="webm">WebM</option>
+                <option value="mp4">MP4</option>
+                <option value="gif">GIF</option>
+              </select>
+            </div>
+            <div class="control-group" style="flex:2">
+              <label>Calidad Global: <span id="quality-value" class="highlight-text">80%</span></label>
+              <input type="range" id="quality-slider" min="10" max="100" value="80">
+            </div>
+          </div>
+        </div>
+
+        <div class="list-section">
+          <div class="file-list-header">
+            <h3>Lista de Procesamiento (<span id="file-count">0</span>)</h3>
+            <button id="add-more-btn" class="secondary-btn small-btn outline-btn">+ Añadir Más Archivos</button>
+          </div>
+          
+          <ul id="file-list" class="file-list">
+            <!-- items insertados dinámicamente -->
+          </ul>
+        </div>
+        
+        <!-- PANEL DE ACCIONES MAESTRAS (USER FRIENDLY) -->
+        <div class="master-actions">
+          
+          <div id="convert-actions" class="action-group hidden">
+            <button id="convert-btn" class="primary-btn pulse-glow">Convertir Pendientes</button>
+            <p class="action-hint">Iniciará la conversión de todos los archivos en cola.</p>
+          </div>
+
+          <div id="download-actions" class="action-group hidden">
+            <div class="button-row">
+              <button id="save-dir-btn" class="primary-btn dl-master-btn">Guardar Convertidos en Carpeta</button>
+              <button id="clear-done-btn" class="secondary-btn danger-btn">Limpiar Lista</button>
+            </div>
+            <p class="action-hint">Exporta todo al Finder o limpia la bandeja de convertidos.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
